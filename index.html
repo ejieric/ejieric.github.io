@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Ji Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
+<style>
+/* VOICE everyday-professional: an engineering student's portfolio, calm and exact
+   IDEA a mechanical drawing sheet: section views, leader lines, a title block
+   PICTURE a large section view of his N-class motor with aerospike; each project has its own line drawing
+   COLOUR aluminium ground, black ink, one orange pointer; night is graphite
+   TYPE Geist 500 for names and figures, Geist for text
+   LAYOUT name and summary across the top, the motor drawing full width under it; projects as alternating drawing/text rows; stack below 700px */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--paper:light-dark(#ffffff,#1d1e21);--ink:light-dark(#111214,#ececee);--mute:light-dark(#52555c,#a6a9b0);--line:light-dark(#c4c7cc,#36383d);--acc:#ff4f00;--prop:light-dark(#ffd9c8,#5c2b16);--metal:light-dark(#9ea3ab,#6c717a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:14px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:600;text-decoration:none;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:600;margin:0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 8px;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:66ch}
+.hero .wrap{display:grid;gap:20px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:58ch}
+.lead b{color:var(--ink);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);text-decoration:none;font-weight:500}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
+.sheet svg{display:block;width:100%;height:auto}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid var(--line)}
+.tb div{padding:12px 16px;border-left:1px solid var(--line)}
+.tb div:first-child{border-left:0}
+.tb span{display:block;font-size:13px;color:var(--mute)}
+.tb strong{font-weight:500;font-size:17px;white-space:nowrap}
+svg text{font-family:"Geist",system-ui,sans-serif;fill:var(--ink)}
+.dim{stroke:var(--mute);stroke-width:1.5;fill:none}
+.lbl{font-size:22px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:start;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line)}
+.proj:nth-of-type(even) .pic{order:2}
+.pic .sheet{aspect-ratio:5/3}
+.pic svg{height:100%}
+.meta{color:var(--mute);font-size:15px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.tag b{color:var(--acc);font-weight:600}
+ul.pts{margin:0;padding-left:20px;max-width:66ch}
+ul.pts li{margin-bottom:6px}
+.status{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--acc);color:#fff;margin-left:8px;vertical-align:middle}
+.status.done{background:var(--ink);color:var(--bg)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.skills{display:grid;gap:14px}
+.skills div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.skills h3{font-size:16px;margin-bottom:6px}
+.skills p{margin:0;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer p{margin:0;color:var(--mute)}
+@media(max-width:700px){.proj,.about .wrap{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .pic{order:0}.lbl{display:none}.tb div{border-left:0;border-top:1px solid var(--line)}.tb div:first-child{border-top:0}}
+@media(prefers-reduced-motion:no-preference){.flame{animation:flick 1.6s ease-in-out infinite alternate}@keyframes flick{from{opacity:.55}to{opacity:.95}}}
+</style>
+</head>
+<body>
+
+<header class="top band" style="padding-block:14px">
+  <div class="wrap">
+    <a class="brand" href="#top">Eric Ji</a>
+    <nav aria-label="Sections">
+      <a href="#motor">Rocket motor</a>
+      <a href="#ottis">Ottis robot</a>
+      <a href="#monitor">Litter box monitor</a>
+      <a href="#rover">Rover drivetrain</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <h1>Eric Ji</h1>
+    <p class="lead"><b>Mechanical engineering student at Georgia Tech</b>, design concentration. I like taking an idea from a simulation to a CAD model to a part I can hold, test and improve, from rocket motors to robot mechanisms.</p>
+    <div class="actions">
+      <a class="btn solid" href="#motor">See my projects</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+
+    <figure class="sheet" style="margin:12px 0 0" aria-label="Section view of the N-class solid rocket motor with aerospike nozzle">
+      <svg viewBox="0 0 1200 400" role="img">
+        <defs>
+          <linearGradient id="ex" x1="0" x2="1"><stop offset="0" stop-color="#ff4f00" stop-opacity=".85"/><stop offset="1" stop-color="#ff4f00" stop-opacity="0"/></linearGradient>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--metal)" stroke-width="3"/></pattern>
+        </defs>
+        <line x1="40" y1="210" x2="1170" y2="210" stroke="var(--mute)" stroke-width="1.2" stroke-dasharray="18 6 4 6"/>
+        <path class="flame" d="M930 196 L1170 204 L1170 216 L930 224 Z" fill="url(#ex)"/>
+        <rect x="90" y="130" width="44" height="160" rx="4" fill="url(#hatch)" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="134" y="130" width="760" height="12" fill="url(#hatch)" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="134" y="278" width="760" height="12" fill="url(#hatch)" stroke="var(--ink)" stroke-width="2"/>
+        <g id="grains"></g>
+        <g fill="var(--paper)" stroke="var(--ink)" stroke-width="2"><circle cx="150" cy="136" r="5"/><circle cx="150" cy="284" r="5"/><circle cx="878" cy="136" r="5"/><circle cx="878" cy="284" r="5"/></g>
+        <path d="M894 130 L960 160 L960 260 L894 290 Z" fill="url(#hatch)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M900 196 L1110 207 L1110 213 L900 224 Z" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>
+        <g class="dim">
+          <line x1="58" y1="130" x2="58" y2="290"/><line x1="50" y1="130" x2="86" y2="130"/><line x1="50" y1="290" x2="86" y2="290"/>
+          <path d="M58 130 l-5 12 h10 Z M58 290 l-5 -12 h10 Z" fill="var(--mute)"/>
+        </g>
+        <text x="40" y="215" class="lbl" text-anchor="middle" transform="rotate(-90 40 210)">4 in max</text>
+        <g class="dim"><line x1="112" y1="128" x2="112" y2="78"/><line x1="400" y1="150" x2="400" y2="78"/><line x1="980" y1="208" x2="1010" y2="78"/><line x1="878" y1="290" x2="840" y2="346"/></g>
+        <text x="112" y="66" class="lbl" text-anchor="middle">Forward closure</text>
+        <text x="400" y="66" class="lbl" text-anchor="middle">BATES propellant grains</text>
+        <text x="1010" y="66" class="lbl" text-anchor="middle">Aerospike nozzle</text>
+        <text x="840" y="372" class="lbl" text-anchor="middle">Pin ring</text>
+        <text x="500" y="372" class="lbl" text-anchor="middle" fill="var(--mute)" style="fill:var(--mute)">Casing</text>
+        <line x1="500" y1="352" x2="500" y2="292" class="dim"/>
+      </svg>
+      <div class="tb">
+        <div><span>Project</span><strong>N-class solid motor</strong></div>
+        <div><span>Team</span><strong>GTXR Mini Motors</strong></div>
+        <div><span>Diameter limit</span><strong>4 in</strong></div>
+        <div><span>Budget</span><strong>$750</strong></div>
+      </div>
+    </figure>
+    <p class="note">Simplified section view for illustration, not to scale.</p>
+  </div>
+</section>
+
+<section class="band" aria-label="Projects">
+  <div class="wrap">
+
+    <article class="proj" id="motor">
+      <div class="pic">
+        <div class="sheet">
+          <svg viewBox="0 0 500 300" role="img" aria-label="Thrust curve sketch from the burn simulation">
+            <g class="dim"><line x1="50" y1="250" x2="470" y2="250"/><line x1="50" y1="250" x2="50" y2="40"/></g>
+            <path d="M50 250 C70 120 90 110 120 112 S330 104 380 110 C410 116 425 170 450 250" fill="color-mix(in srgb,#ff4f00 16%,transparent)" stroke="#ff4f00" stroke-width="4"/>
+            <text x="260" y="282" text-anchor="middle" font-size="20">Time</text>
+            <text x="30" y="150" text-anchor="middle" font-size="20" transform="rotate(-90 30 150)">Thrust</text>
+            <text x="250" y="90" text-anchor="middle" font-size="18" style="fill:var(--mute)">Near-neutral burn</text>
+          </svg>
+        </div>
+        <p class="note">Shape of the target thrust curve, drawn for illustration.</p>
+      </div>
+      <div>
+        <h2>N-class solid rocket motor <span class="status">In progress</span></h2>
+        <p class="meta">Georgia Tech Experimental Rocketry, Mini Motors program · Aug 2026 to present · five-person team</p>
+        <p>A year-long program where a small team designs, builds and static fires its own solid rocket motor. Ours uses proven BATES grains and a standard casing, with one experimental part: an aerospike nozzle, which GTXR has never done successfully.</p>
+        <ul class="pts">
+          <li>Wrote a MATLAB simulation that steps through the burn every millisecond, linking burn rate, grain surface area and chamber pressure to predict thrust and the maximum pressure the casing must hold.</li>
+          <li>Chose BATES grain proportions for a near-neutral burn, so thrust stays fairly steady.</li>
+          <li>Helped model the full motor in SolidWorks, including the aerospike nozzle. The CAD is complete.</li>
+          <li>Now verifying every part with hand calculations (factor of safety, bolt tear-out, O-ring gland loads), FEA and CFD before we machine the parts ourselves.</li>
+        </ul>
+        <div class="tags"><span class="tag"><b>1 ms</b> simulation step</span><span class="tag">CDR in December</span><span class="tag">Static fire planned for April</span></div>
+      </div>
+    </article>
+
+    <article class="proj" id="ottis">
+      <div class="pic">
+        <div class="sheet">
+          <svg viewBox="0 0 500 300" role="img" aria-label="Ottis robot head with eyes and eyelids">
+            <rect x="70" y="40" width="360" height="200" rx="40" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+            <g id="eyes"></g>
+            <rect x="215" y="200" width="70" height="28" rx="4" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>
+            <line x1="250" y1="200" x2="250" y2="182" stroke="var(--ink)" stroke-width="4"/>
+            <text x="250" y="275" text-anchor="middle" font-size="18" style="fill:var(--mute)">SG90 servo drives the linkage</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2>Ottis, a joint-attention robot <span class="status done">Built</span></h2>
+        <p class="meta">HackGT · September 2026 · four-person team · 36 hours</p>
+        <p>A robot companion that helps autistic children practice joint attention. It detects a real object, asks the child to look at it, and turns its own eyes and head toward it.</p>
+        <ul class="pts">
+          <li>Owned the mechanical design of the head: designed and 3D-printed the eyeballs, eyelids and the linkages that move them in SolidWorks.</li>
+          <li>The SG90 servos had very little torque, so I iterated on clearances and geometry and sanded contact surfaces until the eyes moved smoothly, saving reprints for last.</li>
+          <li>Worked with our electrical engineer to fit every servo and wire inside the head, hidden from the front.</li>
+        </ul>
+        <div class="tags"><span class="tag"><b>36</b> hours</span><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Arduino</span></div>
+        <a class="btn" href="https://devpost.com/software/ottis">View on Devpost</a>
+      </div>
+    </article>
+
+    <article class="proj" id="monitor">
+      <div class="pic">
+        <div class="sheet">
+          <svg viewBox="0 0 500 300" role="img" aria-label="Litter box with an infrared beam across the entrance">
+            <path d="M60 230 L80 110 L330 110 L350 230 Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="72" y="150" width="16" height="22" fill="var(--ink)"/><rect x="322" y="150" width="16" height="22" fill="var(--ink)"/>
+            <line x1="88" y1="161" x2="322" y2="161" stroke="#ff4f00" stroke-width="3" stroke-dasharray="10 7"/>
+            <path d="M210 230 C200 190 180 170 205 150 C220 138 235 150 228 165" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+            <rect x="370" y="120" width="100" height="110" rx="6" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="382" y="134" width="76" height="30" rx="3" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="420" y="155" text-anchor="middle" font-size="14">VISIT 3</text>
+            <text x="205" y="275" text-anchor="middle" font-size="18" style="fill:var(--mute)">A tail crossing the beam is not a new visit</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2>Smart litter box monitor <span class="status done">Running</span></h2>
+        <p class="meta">Personal project · January to May 2026 · solo</p>
+        <p>My cat was put on a diet, so I built a device that tracks his litter box visits automatically: how many each day and how long each one lasts.</p>
+        <ul class="pts">
+          <li>Arduino Uno with an infrared break-beam sensor across the entrance, a DS3231 real-time clock for timestamps, a 16x2 I2C LCD for live feedback, and an SPI microSD card that logs every visit to CSV.</li>
+          <li>Early data split one visit into several short ones when his tail swung through the beam. I fixed it in code: a visit only ends after the beam stays clear for about ten seconds.</li>
+          <li>Startup checks show an error on the screen if the clock or SD card is missing.</li>
+          <li>Next: a 3D-printed housing, and a scale under the box to log his weight on every visit.</li>
+        </ul>
+        <div class="tags"><span class="tag"><b>10 s</b> clear-beam filter</span><span class="tag">C++ / Arduino IDE</span><span class="tag">CSV logging</span></div>
+      </div>
+    </article>
+
+    <article class="proj" id="rover">
+      <div class="pic">
+        <div class="sheet">
+          <svg viewBox="0 0 500 300" role="img" aria-label="Chain drive between two sprockets">
+            <g id="sprockets"></g>
+            <path d="M150 85 L350 115 M150 215 L350 185" stroke="var(--ink)" stroke-width="5" stroke-dasharray="9 5"/>
+            <line x1="150" y1="150" x2="95" y2="230" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+            <rect x="70" y="226" width="50" height="14" rx="3" fill="#ff4f00"/>
+            <text x="250" y="280" text-anchor="middle" font-size="18" style="fill:var(--mute)">Pedal input to chain drive</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2>Human-powered rover drivetrain</h2>
+        <p class="meta">NASA Human Exploration Rover Challenge, University of Georgia · Aug 2025 to May 2026 · drivetrain division</p>
+        <p>Riders pedal a rover across a course built to feel like the surface of the Moon or Mars. I worked on the system that carries their pedaling to the wheels.</p>
+        <ul class="pts">
+          <li>Designed drivetrain components in Fusion 360, including chain drives, universal joints, shafts and pedal assemblies, around an updated chassis.</li>
+          <li>Ran FEA on load-bearing drivetrain parts to check stresses stayed below yield.</li>
+          <li>Wrote design reports and presented a design matrix comparing options on cost and manufacturability.</li>
+        </ul>
+        <div class="tags"><span class="tag">Fusion 360</span><span class="tag">FEA</span><span class="tag">Design reports</span></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="band about" id="about" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div>
+      <h2>About</h2>
+      <p>I am a sophomore in Mechanical Engineering at Georgia Tech with a concentration in design, expected to graduate in May 2029. I transferred from the University of Georgia, where I studied mechanical engineering for a year.</p>
+      <p>I grew up as a military kid in Georgia and Korea, in a family where nobody let me win at board games. That taught me to keep looking for another way when the first approach does not work, which is most of what I enjoy about engineering.</p>
+      <p>Outside engineering, I coached a 14U baseball team as a volunteer head coach in 2024, planning practices around each player and running communication with parents. We finished the season undefeated.</p>
+      <p>I am looking for hands-on internships where I can design, build and test real hardware.</p>
+    </div>
+    <div class="skills">
+      <div><h3>CAD and analysis</h3><p>SolidWorks, Fusion 360, Inventor, AutoCAD, ANSYS, OpenRocket</p></div>
+      <div><h3>Programming and electronics</h3><p>MATLAB, C++ on Arduino, sensors and data logging</p></div>
+      <div><h3>Making</h3><p>3D printing, prototyping, design for machining</p></div>
+      <div><h3>Certifications</h3><p>Level 1 high-power rocketry, Adobe Premiere Pro</p></div>
+      <div><h3>Languages</h3><p>English and Korean, both native</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <strong>Eric Ji</strong>
+      <p>Mechanical Engineering, Georgia Tech · Atlanta, GA</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://devpost.com/software/ottis">Devpost</a>
+      <a class="btn" href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  const g=document.getElementById('grains');
+  const xs=[142,330,518,706];
+  g.innerHTML=xs.map(x=>`<rect x="${x}" y="144" width="182" height="132" fill="var(--prop)" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x}" y="190" width="182" height="40" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>`).join('');
+  const e=document.getElementById('eyes');
+  e.innerHTML=[175,325].map(cx=>`<circle cx="${cx}" cy="130" r="58" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="${cx+14}" cy="136" r="24" fill="var(--ink)"/><circle cx="${cx+6}" cy="128" r="6" fill="var(--paper)"/><path d="M${cx-58} 120 A58 58 0 0 1 ${cx+58} 120 Z" fill="var(--metal)" stroke="var(--ink)" stroke-width="3"/>`).join('');
+  const s=document.getElementById('sprockets');
+  const sprocket=(cx,cy,r,n)=>{let t='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2;t+=`<rect x="${cx-5}" y="${cy-r-8}" width="10" height="12" fill="var(--metal)" transform="rotate(${a*180/Math.PI} ${cx} ${cy})"/>`}return t+`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${r*0.3}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`};
+  s.innerHTML=sprocket(150,150,62,18)+sprocket(350,150,32,10);
+}
+</script>
+</body>
+</html>
